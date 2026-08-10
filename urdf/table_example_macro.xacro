@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:macro name="example_table" params="parent *origin">
+    <xacro:property name="table_height" value="0.81705" />
+
+    <joint name="table_base_joint" type="fixed">
+      <xacro:insert_block name="origin" />
+      <parent link="${parent}" />
+      <child link="table" />
+    </joint>
+
+    <link name="table">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <mass value="1.0" />
+        <inertia ixx="0.1" ixy="0.0" ixz="0.0" iyy="0.1" iyz="0.0" izz="0.1" />
+      </inertial>
+      <visual>
+        <geometry>
+          <mesh filename="file://$(find example_table_description)/meshes/table.dae" scale="1 1 1" />
+        </geometry>
+        <origin xyz="0.75 0.775 -${table_height}" rpy="0 0 0" />
+        <material name="gray">
+          <color rgba="0.66 0.67 0.71 1.0" />
+        </material>
+      </visual>
+      <visual>
+        <geometry>
+          <mesh filename="package://example_table_description/meshes/fraunhofer_ipa_logo_panel.dae" scale="0.44 0.12 1" />
+        </geometry>
+        <origin rpy="1.5708 0 0" xyz="1.12 -0.001 -0.18" />
+      </visual>
+      <visual>
+        <origin rpy="0 0 0" xyz="0.75 0.006 -0.44" />
+        <geometry>
+          <box size="1.42 0.012 0.78" />
+        </geometry>
+        <material name="black">
+          <color rgba="0 0 0 1.0" />
+        </material>
+      </visual>
+      <visual>
+        <origin rpy="0 0 0" xyz="0.75 1.544 -0.44" />
+        <geometry>
+          <box size="1.42 0.012 0.78" />
+        </geometry>
+        <material name="black">
+          <color rgba="0 0 0 1.0" />
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="1.42 1.55 ${table_height}" />
+        </geometry>
+        <origin xyz="0.75 0.775 -${table_height/2}" rpy="0 0 0" />
+      </collision>
+    </link>
+  </xacro:macro>
+</robot>

@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<robot name="table_example" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find example_table_description)/urdf/table_example_macro.xacro" />
+
+  <link name="world" />
+
+  <xacro:example_table parent="world">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </xacro:example_table>
+
+  <link name="table_top_center" />
+  <joint name="table_top_center_joint" type="fixed">
+    <parent link="table" />
+    <child link="table_top_center" />
+    <origin xyz="0.75 0.775 0.0" rpy="0 0 0" />
+  </joint>
+
+  <link name="pickup_frame" />
+  <joint name="pickup_frame_joint" type="fixed">
+    <parent link="table" />
+    <child link="pickup_frame" />
+    <origin xyz="0.45 0.45 0.0" rpy="0 0 0" />
+  </joint>
+
+  <link name="place_frame" />
+  <joint name="place_frame_joint" type="fixed">
+    <parent link="table" />
+    <child link="place_frame" />
+    <origin xyz="1.05 0.45 0.0" rpy="0 0 0" />
+  </joint>
+
+  <link name="inspection_frame" />
+  <joint name="inspection_frame_joint" type="fixed">
+    <parent link="table" />
+    <child link="inspection_frame" />
+    <origin xyz="0.75 1.05 0.0" rpy="0 0 0" />
+  </joint>
+</robot>
