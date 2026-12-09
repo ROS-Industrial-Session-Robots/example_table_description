@@ -1,0 +1,23 @@
+name: URDF integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    # xacro resolves $(find example_table_description), which needs ROS.
+    container: ros:jazzy
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          apt-get update
+          apt-get install -y python3-pytest ros-jazzy-xacro liburdfdom-tools
+      - run: |
+          source /opt/ros/jazzy/setup.bash
+          python3 -m pytest tests -v
