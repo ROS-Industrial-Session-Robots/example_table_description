@@ -2,7 +2,7 @@ name: URDF integrity
 
 on:
   push:
-    branches: [main]
+    branches: [ros2]
   pull_request:
 
 jobs:

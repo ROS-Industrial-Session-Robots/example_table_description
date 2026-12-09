@@ -2,7 +2,7 @@ name: ROS 2 Jazzy
 
 on:
   push:
-    branches: [main]
+    branches: [ros2]
   pull_request:
   schedule:
     # Check every Friday at 6:30 am against upstream ROS 2 changes.
